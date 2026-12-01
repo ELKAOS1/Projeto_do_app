@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbf5ef">
+    <title>Entrar — Monthbook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <main class="auth-shell">
+        <section class="auth-art" aria-label="Monthbook">
+            <div class="auth-logo">
+                <span class="auth-logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M6 4.75h12a2 2 0 0 1 2 2v12.5H6a2 2 0 0 1-2-2v-12a.5.5 0 0 1 .5-.5H18M8 3v3M16 3v3M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <strong>monthbook</strong>
+                <p>Sua agenda digital mensal</p>
+            </div>
+            <div class="auth-illustration" aria-hidden="true">
+                <span class="illustration-sun">♡</span>
+                <div class="illustration-calendar"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <span class="illustration-book"></span>
+            </div>
+            <p class="auth-art-caption">Seus momentos merecem um espaço especial. Planeje com carinho, viva com leveza.</p>
+        </section>
+
+        <section class="auth-form-panel">
+            <h1 id="authHeading">Boas-vindas de volta</h1>
+            <p class="auth-subtitle" id="authSubtitle">Entre para continuar organizando seus dias.</p>
+            <div class="auth-tabs" role="tablist" aria-label="Acesso à conta">
+                <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-auth-mode="login">Entrar</button>
+                <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-mode="signup">Cadastrar</button>
+            </div>
+            <form class="auth-form" id="authForm" novalidate>
+                <div class="auth-field" id="nameField" hidden>
+                    <label for="authName">Nome completo</label>
+                    <input id="authName" name="name" type="text" placeholder="Como podemos chamar você?" autocomplete="name">
+                </div>
+                <div class="auth-field">
+                    <label for="authEmail">E-mail</label>
+                    <input id="authEmail" name="email" type="email" placeholder="seu@email.com" autocomplete="email" required>
+                </div>
+                <div class="auth-field">
+                    <div class="password-line">
+                        <label for="authPassword">Senha</label>
+                        <a href="#" id="forgotPassword">Esqueceu?</a>
+                    </div>
+                    <input id="authPassword" name="password" type="password" placeholder="Sua senha" autocomplete="current-password" required minlength="6">
+                </div>
+                <button class="auth-submit" id="authSubmit" type="submit">Entrar na agenda</button>
+                <p class="auth-feedback" id="authFeedback" aria-live="polite"></p>
+            </form>
+            <div class="auth-divider">OU ACESSE COM</div>
+            <div class="social-buttons">
+                <button type="button" data-provider="Apple"><span aria-hidden="true">●</span> Apple</button>
+                <button type="button" data-provider="Google"><span aria-hidden="true" style="color:#4285f4">G</span> Google</button>
+            </div>
+            <p class="terms">Ao continuar, você aceita os <a href="#">Termos</a> e a <a href="#">Privacidade</a>.</p>
+            <a class="auth-back" href="index.html">← Voltar para minha agenda</a>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

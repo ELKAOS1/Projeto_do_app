@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101a30">
+    <title>Meu perfil — Monthbook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body">
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="index.html" aria-label="Monthbook, início">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M6 4.75h12a2 2 0 0 1 2 2v12.5H6a2 2 0 0 1-2-2v-12a.5.5 0 0 1 .5-.5H18M8 3v3M16 3v3M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="brand-copy"><strong>monthbook</strong><small>Sua agenda digital</small></span>
+                <button class="sidebar-close" type="button" aria-label="Fechar menu" data-menu-close>×</button>
+            </a>
+
+            <div class="sidebar-label">MENU</div>
+            <nav class="side-nav" aria-label="Navegação principal">
+                <a class="nav-item" href="index.html">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+                    <span>Início</span>
+                </a>
+                <a class="nav-item" href="index.html">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 3v4M8 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 14h2m4 0h2m-8 3h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span>Minha agenda</span>
+                </a>
+                <a class="nav-item is-active" href="perfil.html" aria-current="page">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 20a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span>Meu perfil</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <span class="tip-icon" aria-hidden="true">✦</span>
+                    <strong>Um dia de cada vez</strong>
+                    <p>Organize seus planos e aproveite cada momento.</p>
+                </div>
+                <a class="profile-row" href="perfil.html" aria-label="Perfil de Mariana Costa">
+                    <div class="avatar" aria-hidden="true" data-profile-initials>M</div>
+                    <div class="profile-copy"><strong data-profile-name>Mariana Costa</strong><span>Plano gratuito</span></div>
+                    <span class="icon-button profile-menu" aria-hidden="true">···</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="sidebar-scrim" data-menu-close></div>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="icon-button menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar" data-menu-open>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+                <div class="breadcrumbs"><a href="index.html">Workspace</a><span class="breadcrumb-divider">/</span><strong>Meu perfil</strong></div>
+                <div class="topbar-actions">
+                    <a class="top-avatar" href="perfil.html" aria-label="Meu perfil" data-profile-initials>M</a>
+                </div>
+            </header>
+
+            <div class="page-content profile-page-content">
+                <section class="page-heading">
+                    <div>
+                        <div class="eyebrow"><span class="eyebrow-dot"></span> SEU ESPAÇO, DO SEU JEITO</div>
+                        <h1>Meu perfil</h1>
+                        <p>Cuide das suas informações e deixe sua experiência com a sua cara.</p>
+                    </div>
+                </section>
+
+                <div class="profile-layout">
+                    <section class="profile-editor panel" aria-labelledby="profileFormHeading">
+                        <div class="profile-identity">
+                            <div class="profile-large-avatar" aria-hidden="true" data-profile-initials>M</div>
+                            <div>
+                                <span class="section-kicker">SUA CONTA</span>
+                                <h2 id="profileFormHeading" data-profile-name>Mariana Costa</h2>
+                                <p>Suas informações ficam salvas neste dispositivo.</p>
+                            </div>
+                            <span class="account-badge"><i></i> Conta pessoal</span>
+                        </div>
+
+                        <form class="profile-form" id="profileForm">
+                            <div class="profile-section-heading">
+                                <div><h3>Informações pessoais</h3><p>Esses dados ajudam a personalizar sua agenda.</p></div>
+                            </div>
+                            <div class="profile-fields">
+                                <label class="profile-field" for="profileNameInput">
+                                    <span>Nome completo</span>
+                                    <input id="profileNameInput" name="name" type="text" autocomplete="name" maxlength="80" required>
+                                </label>
+                                <label class="profile-field" for="profileEmailInput">
+                                    <span>E-mail</span>
+                                    <input id="profileEmailInput" name="email" type="email" autocomplete="email" maxlength="120" placeholder="seu@email.com">
+                                </label>
+                                <label class="profile-field profile-field-full" for="profileBioInput">
+                                    <span>Sobre você <small>opcional</small></span>
+                                    <textarea id="profileBioInput" name="bio" rows="3" maxlength="160" placeholder="Conte um pouquinho sobre você..."></textarea>
+                                    <small class="field-hint">Até 160 caracteres.</small>
+                                </label>
+                            </div>
+
+                            <div class="profile-section-heading profile-preferences-heading">
+                                <div><h3>Preferências</h3><p>Escolha como quer organizar seus dias.</p></div>
+                            </div>
+                            <label class="profile-field profile-field-full" for="profileTimezoneInput">
+                                <span>Fuso horário</span>
+                                <select id="profileTimezoneInput" name="timezone">
+                                    <option value="America/Sao_Paulo">Brasília (GMT-3)</option>
+                                    <option value="America/Manaus">Manaus (GMT-4)</option>
+                                    <option value="Europe/Lisbon">Lisboa (GMT+0)</option>
+                                </select>
+                            </label>
+                            <label class="preference-toggle" for="profileRemindersInput">
+                                <span class="preference-copy"><strong>Lembretes por e-mail</strong><small>Receba avisos sobre os seus próximos compromissos.</small></span>
+                                <input id="profileRemindersInput" name="emailReminders" type="checkbox">
+                                <span class="toggle-track" aria-hidden="true"></span>
+                            </label>
+
+                            <div class="profile-form-footer">
+                                <p class="profile-feedback" id="profileFeedback" aria-live="polite"></p>
+                                <button class="button button-primary" type="submit">Salvar alterações <span aria-hidden="true">→</span></button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <aside class="profile-aside">
+                        <section class="plan-card">
+                            <div class="plan-card-top"><span class="plan-icon" aria-hidden="true">✦</span><span class="plan-label">SEU PLANO</span></div>
+                            <h2>Gratuito</h2>
+                            <p>O essencial para organizar seus planos e aproveitar cada momento.</p>
+                            <div class="plan-divider"></div>
+                            <div class="plan-feature"><span aria-hidden="true">✓</span> Agenda pessoal</div>
+                            <div class="plan-feature"><span aria-hidden="true">✓</span> Lembretes do seu dia</div>
+                            <a class="plan-link" href="index.html">Voltar para minha agenda <span aria-hidden="true">→</span></a>
+                        </section>
+                        <section class="profile-help-card panel">
+                            <span class="help-icon" aria-hidden="true">♡</span>
+                            <h2>Um espaço só seu</h2>
+                            <p>Suas informações de perfil são armazenadas localmente neste navegador.</p>
+                            <a class="button button-logout" href="login.html">Sair da conta</a>
+                        </section>
+                    </aside>
+                </div>
+            </div>
+            <footer class="app-footer"><span>Feito para acompanhar seus dias.</span><span>Monthbook <i>•</i> 2026</span></footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

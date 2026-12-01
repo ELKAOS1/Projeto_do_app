@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101a30">
+    <title>Minha agenda — Monthbook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body">
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="index.html" aria-label="Monthbook, início">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M6 4.75h12a2 2 0 0 1 2 2v12.5H6a2 2 0 0 1-2-2v-12a.5.5 0 0 1 .5-.5H18M8 3v3M16 3v3M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="brand-copy"><strong>monthbook</strong><small>Sua agenda digital</small></span>
+                <button class="sidebar-close" type="button" aria-label="Fechar menu" data-menu-close>×</button>
+            </a>
+
+            <div class="sidebar-label">MENU</div>
+            <nav class="side-nav" aria-label="Navegação principal">
+                <button class="nav-item" type="button" data-view="summary">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+                    <span>Início</span>
+                </button>
+                <button class="nav-item is-active" type="button" data-view="calendar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 3v4M8 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 14h2m4 0h2m-8 3h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span>Minha agenda</span>
+                    <span class="nav-count" id="navTaskCount">28</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <span class="tip-icon" aria-hidden="true">✦</span>
+                    <strong>Um dia de cada vez</strong>
+                    <p>Organize seus planos e aproveite cada momento.</p>
+                </div>
+                <div class="profile-row">
+                    <div class="avatar" aria-hidden="true" data-profile-initials>M</div>
+                    <div class="profile-copy"><strong id="profileName">Mariana Costa</strong><span>Plano gratuito</span></div>
+                    <a class="icon-button profile-menu" href="perfil.html" aria-label="Abrir perfil">···</a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-scrim" data-menu-close></div>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="icon-button menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar" data-menu-open>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+                <div class="breadcrumbs"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong id="breadcrumbCurrent">Minha agenda</strong></div>
+                <div class="topbar-actions">
+                    <label class="search-box">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <input id="taskSearch" type="search" placeholder="Buscar tarefas" aria-label="Buscar tarefas">
+                        <kbd>⌘ K</kbd>
+                    </label>
+                    <button class="icon-button notification-button" type="button" aria-label="Notificações">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <i></i>
+                    </button>
+                    <a class="top-avatar" href="perfil.html" aria-label="Abrir perfil" data-profile-initials>M</a>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <section class="page-heading">
+                    <div>
+                        <div class="eyebrow"><span class="eyebrow-dot"></span> SEU ESPAÇO, SEU TEMPO</div>
+                        <h1 id="pageTitle">Calendário digital</h1>
+                        <p id="pageSubtitle">Um olhar leve sobre tudo o que faz parte dos seus dias.</p>
+                    </div>
+                    <button class="button button-primary new-event-button" type="button" data-focus-reminder>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        Novo lembrete
+                    </button>
+                </section>
+
+                <div class="workspace-grid">
+                    <section class="calendar-panel panel" id="calendarView" aria-label="Calendário mensal">
+                        <div class="calendar-toolbar">
+                            <div>
+                                <span class="section-kicker">VISÃO GERAL</span>
+                                <h2 id="monthHeading">Outubro 2026</h2>
+                                <p class="month-caption"><span class="live-dot"></span><span id="monthTaskSummary">28 tarefas registradas</span></p>
+                            </div>
+                            <div class="calendar-actions">
+                                <button class="button button-subtle today-button" type="button" data-today>Hoje</button>
+                                <div class="month-nav" aria-label="Navegar entre meses">
+                                    <button class="icon-button" type="button" data-month-shift="-1" aria-label="Mês anterior">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </button>
+                                    <button class="icon-button" type="button" data-month-shift="1" aria-label="Próximo mês">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="calendar-weekdays" aria-hidden="true">
+                            <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Dias do mês"></div>
+                        <div class="calendar-legend" aria-label="Categorias">
+                            <span><i class="legend-dot dot-blue"></i>Trabalho</span>
+                            <span><i class="legend-dot dot-green"></i>Pessoal</span>
+                            <span><i class="legend-dot dot-yellow"></i>Lembretes</span>
+                        </div>
+                    </section>
+
+                    <aside class="right-column">
+                        <section class="selected-day-card panel">
+                            <div class="card-heading">
+                                <div>
+                                    <span class="section-kicker">SEU DIA EM FOCO</span>
+                                    <h2 id="selectedDateHeading">Domingo, 18 out.</h2>
+                                </div>
+                                <span class="day-weather" aria-hidden="true">☀</span>
+                            </div>
+                            <div class="day-progress">
+                                <div class="progress-label"><span id="dayTaskCount">3 tarefas</span><span id="dayProgressText">1 concluída</span></div>
+                                <div class="progress-track"><span id="dayProgressBar"></span></div>
+                            </div>
+                            <div class="task-list" id="taskList" aria-live="polite"></div>
+                            <p class="no-results" id="noTasksMessage" hidden>Nenhuma tarefa para este dia. Adicione um lembrete para começar.</p>
+                        </section>
+
+                        <section class="reminder-card">
+                            <div class="reminder-copy">
+                                <span class="reminder-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M8 3v3m8-3v3M5 9h14M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                                <div><h2>Não deixe passar</h2><p>Guarde um novo momento na sua agenda.</p></div>
+                            </div>
+                            <form id="reminderForm" class="reminder-form">
+                                <label class="visually-hidden" for="reminderInput">Nome do lembrete</label>
+                                <input id="reminderInput" name="reminder" type="text" placeholder="Ex.: Café com a Ana" maxlength="80" required>
+                                <div class="reminder-schedule">
+                                    <label for="reminderDate">Data</label>
+                                    <input id="reminderDate" name="date" type="date" required>
+                                    <label for="reminderTime">Horário</label>
+                                    <input id="reminderTime" name="time" type="time" value="09:00" required>
+                                </div>
+                                <button class="button button-primary" type="submit">Adicionar à agenda <span aria-hidden="true">→</span></button>
+                                <span class="form-feedback" id="reminderFeedback" aria-live="polite"></span>
+                            </form>
+                        </section>
+                        <div class="quote-card"><span aria-hidden="true">“</span><p>Pequenos passos todos os dias levam a grandes momentos.</p><small>UM LEMBRETE PARA VOCÊ</small></div>
+                    </aside>
+                </div>
+                <section class="monthly-summary panel" id="monthlySummary" aria-labelledby="monthlySummaryTitle">
+                    <div class="monthly-summary-header">
+                        <div>
+                            <span class="section-kicker">RESUMO DO MÊS</span>
+                            <h2 id="monthlySummaryTitle">Resumo de outubro de 2026</h2>
+                        </div>
+                        <div class="monthly-summary-metric">
+                            <strong id="monthlyCompletionRate">0%</strong>
+                            <span>concluído</span>
+                            <small id="monthlySummaryCount">0 de 0 tarefas</small>
+                        </div>
+                    </div>
+                    <div class="monthly-chart-legend" aria-label="Legenda do gráfico">
+                        <span><i class="monthly-chart-key is-completed"></i>Concluídas</span>
+                        <span><i class="monthly-chart-key is-pending"></i>Pendentes</span>
+                    </div>
+                    <div class="monthly-chart" id="monthlyChart" role="img" aria-label="Resumo semanal das tarefas do mês"></div>
+                    <p class="monthly-chart-caption" id="monthlyChartCaption"></p>
+                </section>
+            </div>
+            <section class="summary-view" id="summaryView" hidden>
+                <article class="summary-card panel">
+                    <span class="section-kicker">RESUMO DIÁRIO</span>
+                    <h2>Suas tarefas de <span id="summaryDateHeading"></span></h2>
+                    <p class="summary-date">Cuide de uma coisa de cada vez. Você está indo bem.</p>
+                    <div class="summary-task-list" id="summaryTaskList"></div>
+                    <p class="no-results" id="summaryNoTasks" hidden>Nenhuma tarefa para este dia. Adicione um lembrete para começar.</p>
+                </article>
+                <aside class="summary-side">
+                    <span class="section-kicker">SEU PROGRESSO</span>
+                    <h2>Todo passo conta.</h2>
+                    <p>Seu dia fica mais leve quando você transforma planos em pequenos passos.</p>
+                    <div class="summary-stat"><strong id="summaryCompleted">0</strong><span>tarefas concluídas</span></div>
+                    <button class="button button-primary" type="button" data-focus-reminder>+ Criar novo lembrete</button>
+                </aside>
+            </section>
+            <footer class="app-footer"><span>Feito para acompanhar seus dias.</span><span>Monthbook <i>•</i> 2026</span></footer>
+        </main>
+    </div>
+    <dialog class="alarm-dialog" id="alarmDialog" aria-labelledby="alarmTitle">
+        <span class="alarm-dialog-label">ALARME DA AGENDA</span>
+        <h2 id="alarmTitle"></h2>
+        <p>Está na hora da sua tarefa. O alarme continuará tocando até você pará-lo.</p>
+        <button class="button button-primary" id="stopAlarmButton" type="button">Parar alarme</button>
+    </dialog>
+    <script src="script.js"></script>
+</body>
+</html>
